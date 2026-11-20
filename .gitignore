@@ -42,3 +42,5 @@ data/tsfile/*.tsfile
 # Claude Code 会话产物
 .claude/reports/
 reports/
+# PLM 构建写入的版本文件
+.plm/

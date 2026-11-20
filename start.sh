@@ -5,18 +5,20 @@
 # ============================================================================
 set -u
 
-# —— tsfile 依赖版本解析（R1 修复，2026-10-10）——
-# 从产品源码 ../tsfile/pom.xml 读取当前 version，注入所有测试侧 mvn 调用，
-# 防止解析到 m2 中过期的 tsfile jar（2026-10-10 审查发现：曾固定 2.3.2-SNAPSHOT）。
-# 可用 TSFILE_VERSION 环境变量显式覆盖；解析块只依赖 python3，list-cases 不受影响。
-_PRODUCT_POM="../tsfile/pom.xml"
-TSFILE_VER=""
-if [ -f "$_PRODUCT_POM" ]; then
-  TSFILE_VER=$(python3 -c "import xml.etree.ElementTree as ET;root=ET.parse('$_PRODUCT_POM').getroot();vals=[e.text for e in list(root) if e.tag.split('}')[-1]=='version'];print(vals[0] if vals else '')" 2>/dev/null || true)
+# —— tsfile 依赖版本解析 ——
+# 优先级：TSFILE_VERSION 环境变量 > PLM 构建写入的 .plm/tsfile.version > 同级 ../tsfile/pom.xml（独立使用兜底）
+# 依赖由 PLM「产品源码构建」准备；start.sh 只负责跑测试，不再执行 prepare。
+_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+_VER_FILE="$_DIR/.plm/tsfile.version"
+TSFILE_VER="${TSFILE_VERSION:-}"
+if [ -z "$TSFILE_VER" ] && [ -f "$_VER_FILE" ]; then
+  TSFILE_VER=$(cat "$_VER_FILE" 2>/dev/null || true)
 fi
-if [ -n "${TSFILE_VERSION:-}" ]; then TSFILE_VER="$TSFILE_VERSION"; fi
+if [ -z "$TSFILE_VER" ] && [ -f "$_DIR/../tsfile/pom.xml" ]; then
+  TSFILE_VER=$(python3 -c "import xml.etree.ElementTree as ET;root=ET.parse('$_DIR/../tsfile/pom.xml').getroot();vals=[e.text for e in list(root) if e.tag.split('}')[-1]=='version'];print(vals[0] if vals else '')" 2>/dev/null || true)
+fi
 if [ -z "$TSFILE_VER" ] || [ "$TSFILE_VER" = "None" ]; then
-  echo "[start.sh] WARNING: 无法从 $_PRODUCT_POM 解析产品版本；mvn 类命令将失败（可用 TSFILE_VERSION=… 覆盖）" >&2
+  echo "[start.sh] WARNING: 未找到 .plm/tsfile.version；请先通过 PLM 构建（或设置 TSFILE_VERSION）" >&2
   TSFILE_VER="UNSET"
 fi
 
@@ -37,7 +39,6 @@ for a in "$@"; do [ "$a" = "--proxy" ] && proxy_apply; done
 
 usage() { cat >&2 <<'EOF'
 Usage: sh start.sh <command> [target] [--proxy]
-  prepare            编译 TsFile JAR + 安装到本地 Maven 仓库 + 下载依赖
   all                mvn test (全部)
   page <name>        page table | page tree
   case <case-id>     ClassName.methodName
@@ -46,16 +47,6 @@ Usage: sh start.sh <command> [target] [--proxy]
   list-cases --json  用例清单 (JSON)
   help               帮助
 EOF
-}
-
-prepare() {
-  local ts="../tsfile"
-  [ -f "$ts/pom.xml" ] || { echo "ERROR: $ts 不存在" >&2; return 1; }
-  echo "=== 安装 TsFile JAR 到本地 Maven 仓库 ==="
-  (cd "$ts" && mvn install -P with-java -DskipTests -Dspotless.check.skip=true -q) || { echo "ERROR: TsFile 编译失败" >&2; return 1; }
-  echo "=== 编译测试项目 + 下载依赖（tsfile.version=$TSFILE_VER）==="
-  mvn -Dtsfile.version="$TSFILE_VER" compile test-compile 2>&1 | tail -3
-  echo "=== prepare 完成 ==="
 }
 
 list_cases() { python3 - "$(pwd)" << 'PYEOF'
@@ -120,6 +111,19 @@ case_one() {
   local mf=".plm-case-id-map.json"
   if [ ! -f "$mf" ]; then echo "[start.sh] .plm-case-id-map.json missing, restore backup" >&2; return 5; fi
   local sfp; sfp=$(python3 map_lookup.py "$1" 2>/dev/null)
+  # 2026-10-13：编号未登记时 map_lookup 会回退返回编号本身，继续跑 mvn 会零匹配拿到
+  # “BUILD SUCCESS”（秒级、0 测试）再以 post-process exit=2 含糊收场，PLM 侧只看到
+  # “目标机器测试程序执行失败（exitCode=1）”，排查成本高。这里对 PLM 编号形态提前
+  # 明确失败；手工传 Class#method / Class.method 原名（含 . 或 #）时不拦，保持旧行为。
+  case "$1" in
+    *.*|*#*) ;;
+    *)
+      if [ -z "$sfp" ] || [ "$sfp" = "$1" ]; then
+        echo "[start.sh] CASE_ID 未登记于 .plm-case-id-map.json，无法定位测试（请先补映射）: $1" >&2
+        return 6
+      fi
+      ;;
+  esac
   rm -rf target/surefire-reports
   timeout 240 mvn -Dtsfile.version="$TSFILE_VER" test -Dtest="$sfp" -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false 2>&1
   local mvn_rc=$?
@@ -147,7 +151,11 @@ if cnt==0: print('[start.sh] WARNING: no surefire XML',file=sys.stderr);sys.exit
 ET.ElementTree(root).write(target,encoding='utf-8',xml_declaration=True)
 " 2>/dev/null; post_rc=$?
   if [ $post_rc -ne 0 ]; then
-    echo "[start.sh] XML post-process failed (exit=$post_rc)" >&2
+    if [ $post_rc -eq 2 ]; then
+      echo "[start.sh] 目标测试未执行：surefire 未产出报告（映射可能指向已不存在的测试）: $1" >&2
+    else
+      echo "[start.sh] XML post-process failed (exit=$post_rc)" >&2
+    fi
     rm -f "$REPORTS_DIR/case-$1.xml"
     return 1
   fi
@@ -251,7 +259,7 @@ ET.ElementTree(root).write(target,encoding='utf-8',xml_declaration=True)
 plm() { echo "[plm] 全量测试"; all; }
 
 case "$CMD" in
-  prepare) prepare;;  all) all;;  page) page "$TGT";;
+  all) all;;  page) page "$TGT";;
   case|case-id) case_one "$TGT" || exit;;  cases) cases_batch "$TGT" || exit;;
   plm|plm-all) plm;;  list-cases) list_cases;;  help|-h|--help) usage;;
   *.*) case_one "$CMD";;  *) echo "Unknown: $CMD" >&2; usage; exit 2;;

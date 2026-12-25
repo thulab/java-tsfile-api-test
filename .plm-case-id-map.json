@@ -149,6 +149,60 @@
   ],
   "TsFile-281": [
    "org.apache.tsfile.tree.TestTreeModelWriteRead::testWriteAlignedAndRead"
+  ],
+  "TsFile-1367": [
+   "org.apache.tsfile.other.AlpCompatTest::testJavaReadsAlpSeriesQuery"
+  ],
+  "TsFile-1368": [
+   "org.apache.tsfile.other.CliInteropTest::testCliWrittenFileReadByJavaSdk"
+  ],
+  "TsFile-1369": [
+   "org.apache.tsfile.other.CliInteropTest::testSdkWrittenFileReadByCli"
+  ],
+  "TsFile-1370": [
+   "org.apache.tsfile.other.CliInteropTest::testTreeAlignedAndNonAlignedReadByCli"
+  ],
+  "TsFile-1371": [
+   "org.apache.tsfile.other.FloatSpecialValuesTest::testTableFloatSpecialValues"
+  ],
+  "TsFile-1372": [
+   "org.apache.tsfile.other.FloatSpecialValuesTest::testTreeRecordFloatSpecialValues"
+  ],
+  "TsFile-1373": [
+   "org.apache.tsfile.other.FloatSpecialValuesTest::testTreeTabletFloatSpecialValues"
+  ],
+  "TsFile-1374": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testFileProperty"
+  ],
+  "TsFile-1375": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testReopenAppend"
+  ],
+  "TsFile-1376": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testRowWiseWrite"
+  ],
+  "TsFile-1377": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testTableLargeScale"
+  ],
+  "TsFile-1378": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testTabletAlignedAndNonAligned"
+  ],
+  "TsFile-1379": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testTreeAlignedLargeScale"
+  ],
+  "TsFile-1380": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testTreeNonAlignedLargeScale"
+  ],
+  "TsFile-1381": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testWriteTableDupsFixture"
+  ],
+  "TsFile-1382": [
+   "org.apache.tsfile.other.Rn171NonDecreasingTest::testWriteTreeDupsFixture"
+  ],
+  "TsFile-1383": [
+   "org.apache.tsfile.other.Rn205NullFieldTest::testNullFieldIsReportedAndCheckable"
+  ],
+  "TsFile-1384": [
+   "org.apache.tsfile.other.Rn207NotBetweenTest::testNotBetweenKeepsRowsAfterFullyFilteredPages"
   ]
  },
  "revmap": {
@@ -201,7 +255,25 @@
   "org.apache.tsfile.tree.TestTreeModelException::testRegisterNonAlignedOnAlignedDeviceThrows": "TsFile-278",
   "org.apache.tsfile.tree.TestTreeModelWriteRead::testWriteTreeAndRead": "TsFile-279",
   "org.apache.tsfile.tree.TestTreeModelWriteRead::testWriteRecordAndRead": "TsFile-280",
-  "org.apache.tsfile.tree.TestTreeModelWriteRead::testWriteAlignedAndRead": "TsFile-281"
+  "org.apache.tsfile.tree.TestTreeModelWriteRead::testWriteAlignedAndRead": "TsFile-281",
+  "org.apache.tsfile.other.AlpCompatTest::testJavaReadsAlpSeriesQuery": "TsFile-1367",
+  "org.apache.tsfile.other.CliInteropTest::testCliWrittenFileReadByJavaSdk": "TsFile-1368",
+  "org.apache.tsfile.other.CliInteropTest::testSdkWrittenFileReadByCli": "TsFile-1369",
+  "org.apache.tsfile.other.CliInteropTest::testTreeAlignedAndNonAlignedReadByCli": "TsFile-1370",
+  "org.apache.tsfile.other.FloatSpecialValuesTest::testTableFloatSpecialValues": "TsFile-1371",
+  "org.apache.tsfile.other.FloatSpecialValuesTest::testTreeRecordFloatSpecialValues": "TsFile-1372",
+  "org.apache.tsfile.other.FloatSpecialValuesTest::testTreeTabletFloatSpecialValues": "TsFile-1373",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testFileProperty": "TsFile-1374",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testReopenAppend": "TsFile-1375",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testRowWiseWrite": "TsFile-1376",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testTableLargeScale": "TsFile-1377",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testTabletAlignedAndNonAligned": "TsFile-1378",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testTreeAlignedLargeScale": "TsFile-1379",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testTreeNonAlignedLargeScale": "TsFile-1380",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testWriteTableDupsFixture": "TsFile-1381",
+  "org.apache.tsfile.other.Rn171NonDecreasingTest::testWriteTreeDupsFixture": "TsFile-1382",
+  "org.apache.tsfile.other.Rn205NullFieldTest::testNullFieldIsReportedAndCheckable": "TsFile-1383",
+  "org.apache.tsfile.other.Rn207NotBetweenTest::testNotBetweenKeepsRowsAfterFullyFilteredPages": "TsFile-1384"
  },
  "aliases": {
   "Java-Table-001": [

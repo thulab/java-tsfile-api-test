@@ -298,5 +298,113 @@
   "nodeId": "org.apache.tsfile.tree.TestTreeModelWriteRead::testWriteAlignedAndRead",
   "automationType": "java",
   "plmDescription": "对齐模型写入读取验证"
+ },
+ "TsFile-1367": {
+  "name": "跨语言兼容｜Java 读取 C++/Python 写出的 ALP 与 GORILLA 列",
+  "nodeId": "org.apache.tsfile.other.AlpCompatTest::testJavaReadsAlpSeriesQuery",
+  "automationType": "java",
+  "plmDescription": "Java 打开并读取 C++/Python 写出的含 ALP 与 GORILLA 列的 TsFile，逐值校验"
+ },
+ "TsFile-1368": {
+  "name": "跨语言互通｜CLI 写出的表文件由 Java SDK 读回",
+  "nodeId": "org.apache.tsfile.other.CliInteropTest::testCliWrittenFileReadByJavaSdk",
+  "automationType": "java",
+  "plmDescription": "CLI write 产出的 table 文件由 Java SDK 打开并逐值读回"
+ },
+ "TsFile-1369": {
+  "name": "跨语言互通｜Java SDK 写出的表文件由 CLI 读取",
+  "nodeId": "org.apache.tsfile.other.CliInteropTest::testSdkWrittenFileReadByCli",
+  "automationType": "java",
+  "plmDescription": "Java SDK 写出的 table 文件由 CLI ls/schema/meta/count/head/cat 读取"
+ },
+ "TsFile-1370": {
+  "name": "跨语言互通｜Java 对齐/非对齐树文件由 CLI 读取",
+  "nodeId": "org.apache.tsfile.other.CliInteropTest::testTreeAlignedAndNonAlignedReadByCli",
+  "automationType": "java",
+  "plmDescription": "Java 写出的 aligned / non-aligned 树文件由 CLI 分命令组读取"
+ },
+ "TsFile-1371": {
+  "name": "FLOAT 特殊值｜表模型 Tablet 往返逐位一致",
+  "nodeId": "org.apache.tsfile.other.FloatSpecialValuesTest::testTableFloatSpecialValues",
+  "automationType": "java",
+  "plmDescription": "表模型 Tablet 路径写入并读回 FLOAT NaN/+Inf/-Inf/FLT_MAX，逐位一致"
+ },
+ "TsFile-1372": {
+  "name": "FLOAT 特殊值｜树模型 TSRecord 往返逐位一致",
+  "nodeId": "org.apache.tsfile.other.FloatSpecialValuesTest::testTreeRecordFloatSpecialValues",
+  "automationType": "java",
+  "plmDescription": "树模型 writeRecord(TSRecord) 路径写入并读回 FLOAT 特殊值，逐位一致"
+ },
+ "TsFile-1373": {
+  "name": "FLOAT 特殊值｜树模型 Tablet 往返逐位一致",
+  "nodeId": "org.apache.tsfile.other.FloatSpecialValuesTest::testTreeTabletFloatSpecialValues",
+  "automationType": "java",
+  "plmDescription": "树模型 Tablet 路径写入并读回 FLOAT 特殊值，逐位一致"
+ },
+ "TsFile-1374": {
+  "name": "非递减时间戳｜Java 文件属性标记",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testFileProperty",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 18：Java 写入文件属性 allow_non_decreasing 标记"
+ },
+ "TsFile-1375": {
+  "name": "非递减时间戳｜Java 重开文件追加写入",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testReopenAppend",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 15：Java 重开文件追加写入非递减时间戳"
+ },
+ "TsFile-1376": {
+  "name": "非递减时间戳｜Java 按行写入",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testRowWiseWrite",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 12：Java 按行（TSRecord）写入非递减时间戳"
+ },
+ "TsFile-1377": {
+  "name": "非递减时间戳｜Java 表模型大规模写入",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testTableLargeScale",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 7：Java 表模型大规模写入非递减时间戳"
+ },
+ "TsFile-1378": {
+  "name": "非递减时间戳｜Java Tablet 对齐与非对齐写入",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testTabletAlignedAndNonAligned",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 11：Java Tablet 对齐与非对齐时间戳写入"
+ },
+ "TsFile-1379": {
+  "name": "非递减时间戳｜Java 树模型对齐大规模写入",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testTreeAlignedLargeScale",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 4：Java 树模型对齐大规模写入与读回"
+ },
+ "TsFile-1380": {
+  "name": "非递减时间戳｜Java 树模型非对齐大规模写入",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testTreeNonAlignedLargeScale",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 5：Java 树模型非对齐大规模写入与读回"
+ },
+ "TsFile-1381": {
+  "name": "非递减时间戳｜Java 表模型重复时间戳夹具生成",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testWriteTableDupsFixture",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 20/22：Java 生成表模型重复时间戳夹具"
+ },
+ "TsFile-1382": {
+  "name": "非递减时间戳｜Java 树模型重复时间戳夹具生成",
+  "nodeId": "org.apache.tsfile.other.Rn171NonDecreasingTest::testWriteTreeDupsFixture",
+  "automationType": "java",
+  "plmDescription": "RN-171 用例 20/22：Java 生成树模型重复时间戳夹具"
+ },
+ "TsFile-1383": {
+  "name": "空字段契约｜Java 查询结果 NULL 字段可检测（isNull）",
+  "nodeId": "org.apache.tsfile.other.Rn205NullFieldTest::testNullFieldIsReportedAndCheckable",
+  "automationType": "java",
+  "plmDescription": "选定序列在查询范围内无数据时，RowRecord.isNull(i)=true 且 getField(i)=null"
+ },
+ "TsFile-1384": {
+  "name": "NOT BETWEEN 过滤｜Java 全过滤页后行不丢失",
+  "nodeId": "org.apache.tsfile.other.Rn207NotBetweenTest::testNotBetweenKeepsRowsAfterFullyFilteredPages",
+  "automationType": "java",
+  "plmDescription": "RN-191/207：Java NOT BETWEEN 在全过滤页之后仍保留命中行"
  }
 }

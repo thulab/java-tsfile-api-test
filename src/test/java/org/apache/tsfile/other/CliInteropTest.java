@@ -61,7 +61,7 @@ public class CliInteropTest {
   private static final String CLI =
       System.getenv("TSFILE_CLI") != null
           ? System.getenv("TSFILE_CLI")
-          : "/data/test/test-program/cpp-tsfile-api-test/bin/tsfile-cli";
+          : "/data/test/plm-test-program/cpp-tsfile-api-test/bin/tsfile-cli";
 
   private Path workDir;
 
